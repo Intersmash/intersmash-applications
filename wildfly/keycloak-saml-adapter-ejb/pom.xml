@@ -102,6 +102,14 @@
                         -->
                         <layer>keycloak-saml</layer>
                     </layers>
+                    <!--
+                        Copies extra-content/extensions/{postconfigure,delayedpostconfigure}.sh into the server, they're
+                        picked up by the S2I launch scripts: keycloak.sh hardcodes the IdP entityID to "idp", which is
+                        rejected by the SAML adapter 26.8.x, so postconfigure.sh sets it to ${SSO_URL}/realms/${SSO_REALM}
+                    -->
+                    <extra-server-content-dirs>
+                        <extra-content>extra-content</extra-content>
+                    </extra-server-content-dirs>
                     <packaging-scripts>
                         <!-- Commands and scripts are executed in the context of an embedded-server.
                         You don't need to start and stop the embedded-server. -->

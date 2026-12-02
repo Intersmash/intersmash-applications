@@ -2,7 +2,10 @@
 
 /subsystem=keycloak-saml/secure-deployment=ROOT.war/SP=keycloak-saml-adapter:add(sslPolicy=EXTERNAL,logoutPage="${env.TEST_WILDFLY_ROUTE}")
 
-/subsystem=keycloak-saml/secure-deployment=ROOT.war/SP=keycloak-saml-adapter/IDP=idp/:add( \
+# The IdP resource name is the IdP entity ID: since the Keycloak SAML adapter 26.8.x it must match the issuer of the
+# SAML responses, which is the realm URL (a hardcoded "idp" is rejected with "does not match configured IdP entity ID")
+set idp="${env.TEST_KEYCLOAK_ROUTE}/realms/${env.TEST_KEYCLOAK_REALM}"
+/subsystem=keycloak-saml/secure-deployment=ROOT.war/SP=keycloak-saml-adapter/IDP=$idp/:add( \
     SingleSignOnService={ \
         signRequest=false, \
         validateResponseSignature=false, \
