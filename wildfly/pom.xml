@@ -19,9 +19,9 @@
         <!-- WildFly/JBoss EAP Maven Plugin coordinates -->
         <wildfly-maven-plugin.groupId>org.wildfly.plugins</wildfly-maven-plugin.groupId>
         <wildfly-maven-plugin.artifactId>wildfly-maven-plugin</wildfly-maven-plugin.artifactId>
-        <wildfly-maven-plugin.version>5.1.3.Final</wildfly-maven-plugin.version>
-        <!-- Default WildFly/JBoss EAP stream version -->
-        <wildfly.version>39.0.1.Final</wildfly.version>
+        <wildfly-maven-plugin.version>6.2.0.Final</wildfly-maven-plugin.version>
+        <!-- Default WildFly/JBoss EAP stream version (WildFly 41+ provides Jakarta EE 11 APIs via the `wildfly-ee` BOM) -->
+        <wildfly.version>42.0.0.Final</wildfly.version>
         <!-- Default WildFly/JBoss EAP `ee` BOMs version is set here and can be overridden for pulling the right BOM -->
         <bom.wildfly-ee.groupId>org.wildfly.bom</bom.wildfly-ee.groupId>
         <bom.wildfly-ee.artifactId>wildfly-ee</bom.wildfly-ee.artifactId>
@@ -30,14 +30,15 @@
         <bom.wildfly-microprofile.groupId>org.wildfly.bom</bom.wildfly-microprofile.groupId>
         <bom.wildfly-microprofile.artifactId>wildfly-expansion</bom.wildfly-microprofile.artifactId>
         <bom.wildfly-microprofile.version>${wildfly.version}</bom.wildfly-microprofile.version>
+
         <!-- Default WildFly/JBoss EAP Feature Pack coordinates -->
         <wildfly.feature-pack.location>org.wildfly:wildfly-galleon-pack:${wildfly.version}</wildfly.feature-pack.location>
         <!-- Default WildFly/JBoss EAP Feature Pack coordinates -->
         <wildfly.ee-feature-pack.location>org.wildfly:wildfly-ee-galleon-pack:${wildfly.version}</wildfly.ee-feature-pack.location>
         <!-- Default WildFly/JBoss EAP Cloud Feature Pack coordinates -->
-        <wildfly.cloud-feature-pack.location>org.wildfly.cloud:wildfly-cloud-galleon-pack:9.2.2.Final</wildfly.cloud-feature-pack.location>
+        <wildfly.cloud-feature-pack.location>org.wildfly.cloud:wildfly-cloud-galleon-pack:9.2.3.Final</wildfly.cloud-feature-pack.location>
         <!-- Default WildFly/JBoss EAP Datasources Feature Pack coordinates -->
-        <wildfly.datasources-feature-pack.location>org.wildfly:wildfly-datasources-galleon-pack:11.3.0.Final</wildfly.datasources-feature-pack.location>
+        <wildfly.datasources-feature-pack.location>org.wildfly:wildfly-datasources-galleon-pack:11.5.0.Final</wildfly.datasources-feature-pack.location>
         <!-- Channel manifest coordinates (empty for WildFly) -->
         <wildfly.ee-channel.groupId>org.wildfly.channels</wildfly.ee-channel.groupId>
         <wildfly.ee-channel.artifactId>wildfly-ee</wildfly.ee-channel.artifactId>
@@ -45,14 +46,12 @@
         <!-- members servlet -->
         <org.jgroups.version>5.4.11.Final</org.jgroups.version>
         <!-- Keycloak SAML -->
-        <keycloak.version>26.4.5</keycloak.version>
+        <keycloak.version>26.8.2</keycloak.version>
         <keycloak-saml-adapter-galleon-pack.groupId>org.keycloak</keycloak-saml-adapter-galleon-pack.groupId>
         <keycloak-saml-adapter-galleon-pack.artifactId>keycloak-saml-adapter-galleon-pack</keycloak-saml-adapter-galleon-pack.artifactId>
         <keycloak-saml-adapter-galleon-pack.version>${keycloak.version}</keycloak-saml-adapter-galleon-pack.version>
         <!-- jslt library -->
         <org.glassfish.web.version>3.0.1</org.glassfish.web.version>
-        <!-- DataSources Feature Pack -->
-        <wildfly.datasources-feature-pack.location>org.wildfly:wildfly-datasources-galleon-pack:5.0.0.Final</wildfly.datasources-feature-pack.location>
         <!-- kafka -->
         <version.org.apache.kafka.kafka-clients>3.7.1</version.org.apache.kafka.kafka-clients>
         <version.microprofile-reactive-messaging-api>2.0.1</version.microprofile-reactive-messaging-api>
@@ -220,6 +219,18 @@
                 <module>distributed-timers-infinispan</module>
                 <module>timer-expiration-store</module>
             </modules>
+            <dependencyManagement>
+                <dependencies>
+                    <!-- Lock all the provided dependencies to match the WildFly/JBoss EAP version -->
+                    <dependency>
+                        <groupId>${bom.wildfly-microprofile.groupId}</groupId>
+                        <artifactId>${bom.wildfly-microprofile.artifactId}</artifactId>
+                        <version>${bom.wildfly-microprofile.version}</version>
+                        <type>pom</type>
+                        <scope>import</scope>
+                    </dependency>
+                </dependencies>
+            </dependencyManagement>
         </profile>
         <profile>
             <id>wildfly-target-distribution.jboss-eap</id>
@@ -227,25 +238,23 @@
                 <!-- WildFly/JBoss EAP Maven Plugin coordinates -->
                 <wildfly-maven-plugin.groupId>org.jboss.eap.plugins</wildfly-maven-plugin.groupId>
                 <wildfly-maven-plugin.artifactId>eap-maven-plugin</wildfly-maven-plugin.artifactId>
-                <wildfly-maven-plugin.version>2.0.1.Final-redhat-00006</wildfly-maven-plugin.version>
+                <wildfly-maven-plugin.version>3.0.0.Beta-redhat-00058</wildfly-maven-plugin.version>
                 <!-- Default WildFly/JBoss EAP `ee` BOMs version is set here and can be overridden for pulling the right BOM -->
                 <bom.wildfly-ee.groupId>org.jboss.bom</bom.wildfly-ee.groupId>
                 <bom.wildfly-ee.artifactId>jboss-eap-ee</bom.wildfly-ee.artifactId>
-                <bom.wildfly-ee.version>8.1.0.Beta-redhat-00018</bom.wildfly-ee.version>
+                <bom.wildfly-ee.version>8.2.0.Beta-redhat-00046</bom.wildfly-ee.version>
                 <!-- FPLs -->
-                <wildfly.feature-pack.location>org.jboss.eap:wildfly-ee-galleon-pack:8.1.0.Beta-redhat-00007</wildfly.feature-pack.location>
-                <wildfly.ee-feature-pack.location>org.jboss.eap:wildfly-ee-galleon-pack:8.1.0.Beta-redhat-00007</wildfly.ee-feature-pack.location>
-                <wildfly.cloud-feature-pack.location>org.jboss.eap.cloud:eap-cloud-galleon-pack:2.0.0.Beta1-redhat-00013</wildfly.cloud-feature-pack.location>
-                <wildfly.datasources-feature-pack.location>org.jboss.eap:eap-datasources-galleon-pack:8.1.1.Final-redhat-00007</wildfly.datasources-feature-pack.location>
+                <wildfly.feature-pack.location>org.jboss.eap:wildfly-ee-galleon-pack:8.2.0.Beta-redhat-00009</wildfly.feature-pack.location>
+                <wildfly.ee-feature-pack.location>org.jboss.eap:wildfly-ee-galleon-pack:8.2.0.Beta-redhat-00009</wildfly.ee-feature-pack.location>
+                <wildfly.cloud-feature-pack.location>org.jboss.eap.cloud:eap-cloud-galleon-pack:3.0.0.Beta-redhat-00059</wildfly.cloud-feature-pack.location>
+                <wildfly.datasources-feature-pack.location>org.jboss.eap:eap-datasources-galleon-pack:8.2.0.Beta-redhat-00057</wildfly.datasources-feature-pack.location>
                 <!-- JBoss EAP Channel coordinates -->
                 <wildfly.ee-channel.groupId>org.jboss.eap.channels</wildfly.ee-channel.groupId>
-                <wildfly.ee-channel.artifactId>eap-8.1</wildfly.ee-channel.artifactId>
-                <wildfly.ee-channel.version>1.4.0.GA-redhat-00005</wildfly.ee-channel.version>
+                <wildfly.ee-channel.artifactId>eap-8.2</wildfly.ee-channel.artifactId>
+                <wildfly.ee-channel.version>1.0.0.Beta-redhat-00011</wildfly.ee-channel.version>
                 <!-- Keycloak SAML -->
-                <keycloak.version>26.2.4.redhat-00013</keycloak.version>
-                <keycloak-saml-adapter-galleon-pack.version>26.4.8.redhat-00002</keycloak-saml-adapter-galleon-pack.version>
-                <!-- DataSources Feature Pack -->
-                <wildfly.datasources-feature-pack.location>org.jboss.eap:eap-datasources-galleon-pack:8.1.1.Final-redhat-00007</wildfly.datasources-feature-pack.location>
+                <keycloak.version>26.6.9.redhat-00002</keycloak.version>
+                <keycloak-saml-adapter-galleon-pack.version>26.6.9.redhat-00002</keycloak-saml-adapter-galleon-pack.version>
             </properties>
             <modules>
                 <module>elytron-oidc-client-keycloak</module>
@@ -315,28 +324,30 @@
                 <!-- WildFly/JBoss EAP Maven Plugin coordinates -->
                 <wildfly-maven-plugin.groupId>org.jboss.eap.plugins</wildfly-maven-plugin.groupId>
                 <wildfly-maven-plugin.artifactId>eap-maven-plugin</wildfly-maven-plugin.artifactId>
-                <wildfly-maven-plugin.version>2.0.1.Final-redhat-00006</wildfly-maven-plugin.version>
+                <wildfly-maven-plugin.version>3.0.0.Beta-redhat-00058</wildfly-maven-plugin.version>
+                <!-- JBoss EAP XP runs on JBoss EAP, hence the JBoss EAP `ee` BOM must be used instead of the WildFly one -->
+                <bom.wildfly-ee.groupId>org.jboss.bom</bom.wildfly-ee.groupId>
+                <bom.wildfly-ee.artifactId>jboss-eap-ee</bom.wildfly-ee.artifactId>
+                <bom.wildfly-ee.version>8.1.9.SP1-redhat-00002</bom.wildfly-ee.version>
                 <!-- Default JBoss EAP XP `microprofile` BOM version is set here and can be overridden for pulling the right BOM -->
                 <bom.wildfly-microprofile.groupId>org.jboss.bom</bom.wildfly-microprofile.groupId>
-                <bom.wildfly-microprofile.artifactId>jboss-eap-xp-microprofile</bom.wildfly-microprofile.artifactId>
-                <bom.wildfly-microprofile.version>5.0.2.GA-redhat-00003</bom.wildfly-microprofile.version>
+                <bom.wildfly-microprofile.artifactId>jboss-eap-expansion</bom.wildfly-microprofile.artifactId>
+                <bom.wildfly-microprofile.version>6.0.7.SP1-redhat-00002</bom.wildfly-microprofile.version>
                 <!-- FPLs -->
-                <wildfly.feature-pack.location>org.jboss.eap.xp:wildfly-galleon-pack:5.0.3.GA-redhat-00003</wildfly.feature-pack.location>
-                <wildfly.cloud-feature-pack.location>org.jboss.eap.cloud:eap-cloud-galleon-pack:1.0.0.Final-redhat-00008</wildfly.cloud-feature-pack.location>
-                <wildfly.datasources-feature-pack.location>org.jboss.eap:eap-datasources-galleon-pack:8.1.1.Final-redhat-00007</wildfly.datasources-feature-pack.location>
+                <wildfly.feature-pack.location>org.jboss.eap.xp:wildfly-galleon-pack:6.0.0.GA-redhat-00052</wildfly.feature-pack.location>
+                <wildfly.cloud-feature-pack.location>org.jboss.eap.cloud:eap-cloud-galleon-pack:2.0.0.Final-redhat-00043</wildfly.cloud-feature-pack.location>
+                <wildfly.datasources-feature-pack.location>org.jboss.eap:eap-datasources-galleon-pack:8.1.1.Final-redhat-00029</wildfly.datasources-feature-pack.location>
                 <!-- JBoss EAP Channel coordinates -->
                 <wildfly.ee-channel.groupId>org.jboss.eap.channels</wildfly.ee-channel.groupId>
-                <wildfly.ee-channel.artifactId>eap-8.0</wildfly.ee-channel.artifactId>
-                <wildfly.ee-channel.version>1.7.0.GA-redhat-00006</wildfly.ee-channel.version>
-                <!-- JBoss EAP XP 5 Channel coordinates -->
+                <wildfly.ee-channel.artifactId>eap-8.1</wildfly.ee-channel.artifactId>
+                <wildfly.ee-channel.version>1.9.1.GA-redhat-00002</wildfly.ee-channel.version>
+                <!-- JBoss EAP XP 6 Channel coordinates -->
                 <wildfly.xp-channel.groupId>org.jboss.eap.channels</wildfly.xp-channel.groupId>
-                <wildfly.xp-channel.artifactId>eap-xp-5.0</wildfly.xp-channel.artifactId>
-                <wildfly.xp-channel.version>1.1.0.GA-redhat-00001</wildfly.xp-channel.version>
+                <wildfly.xp-channel.artifactId>eap-xp-6.0</wildfly.xp-channel.artifactId>
+                <wildfly.xp-channel.version>1.6.0.GA-redhat-00011</wildfly.xp-channel.version>
                 <!-- Keycloak SAML -->
-                <keycloak.version>26.2.4.redhat-00013</keycloak.version>
-                <keycloak-saml-adapter-galleon-pack.version>26.4.4.redhat-00001</keycloak-saml-adapter-galleon-pack.version>
-                <!-- DataSources Feature Pack -->
-                <wildfly.datasources-feature-pack.location>org.jboss.eap:eap-datasources-galleon-pack:8.1.1.Final-redhat-00007</wildfly.datasources-feature-pack.location>
+                <keycloak.version>26.6.9.redhat-00002</keycloak.version>
+                <keycloak-saml-adapter-galleon-pack.version>26.6.9.redhat-00002</keycloak-saml-adapter-galleon-pack.version>
             </properties>
             <!--
                 The JBoss EAP XP profile will build all the applications modules, as it supports MicroProfile too.
@@ -359,6 +370,18 @@
                 <module>distributed-timers-infinispan</module>
                 <module>timer-expiration-store</module>
             </modules>
+            <dependencyManagement>
+                <dependencies>
+                    <!-- Lock all the provided dependencies to match the WildFly/JBoss EAP version -->
+                    <dependency>
+                        <groupId>${bom.wildfly-microprofile.groupId}</groupId>
+                        <artifactId>${bom.wildfly-microprofile.artifactId}</artifactId>
+                        <version>${bom.wildfly-microprofile.version}</version>
+                        <type>pom</type>
+                        <scope>import</scope>
+                    </dependency>
+                </dependencies>
+            </dependencyManagement>
             <build>
                 <pluginManagement>
                     <plugins>
@@ -425,24 +448,26 @@
             <properties>
                 <wildfly-maven-plugin.groupId>org.jboss.eap.plugins</wildfly-maven-plugin.groupId>
                 <wildfly-maven-plugin.artifactId>eap-maven-plugin</wildfly-maven-plugin.artifactId>
-                <wildfly-maven-plugin.version>2.0.1.Final-redhat-00006</wildfly-maven-plugin.version>
+                <wildfly-maven-plugin.version>3.0.0.Beta-redhat-00058</wildfly-maven-plugin.version>
+                <!-- JBoss EAP XP runs on JBoss EAP, hence the JBoss EAP `ee` BOM must be used instead of the WildFly one -->
+                <bom.wildfly-ee.groupId>org.jboss.bom</bom.wildfly-ee.groupId>
+                <bom.wildfly-ee.artifactId>jboss-eap-ee</bom.wildfly-ee.artifactId>
+                <bom.wildfly-ee.version>8.1.9.SP1-redhat-00002</bom.wildfly-ee.version>
                 <!-- Default JBoss EAP XP `microprofile` BOM version is set here and can be overridden for pulling the right BOM -->
                 <bom.wildfly-microprofile.groupId>org.jboss.bom</bom.wildfly-microprofile.groupId>
-                <bom.wildfly-microprofile.artifactId>jboss-eap-xp-microprofile</bom.wildfly-microprofile.artifactId>
-                <bom.wildfly-microprofile.version>5.0.2.GA-redhat-00003</bom.wildfly-microprofile.version>
+                <bom.wildfly-microprofile.artifactId>jboss-eap-expansion</bom.wildfly-microprofile.artifactId>
+                <bom.wildfly-microprofile.version>6.0.7.SP1-redhat-00002</bom.wildfly-microprofile.version>
                 <!-- FPLs -->
-                <wildfly.feature-pack.location>org.jboss.eap.xp:wildfly-galleon-pack:5.0.3.GA-redhat-00003</wildfly.feature-pack.location>
-                <wildfly.cloud-feature-pack.location>org.jboss.eap.cloud:eap-cloud-galleon-pack:1.0.0.Final-redhat-00008</wildfly.cloud-feature-pack.location>
-                <wildfly.datasources-feature-pack.location>org.jboss.eap:eap-datasources-galleon-pack:8.1.1.Final-redhat-00007</wildfly.datasources-feature-pack.location>
-                <!-- JBoss EAP Channel coordinates -->
+                <wildfly.feature-pack.location>org.jboss.eap.xp:wildfly-galleon-pack:6.0.0.GA-redhat-00052</wildfly.feature-pack.location>
+                <wildfly.cloud-feature-pack.location>org.jboss.eap.cloud:eap-cloud-galleon-pack:2.0.0.Final-redhat-00043</wildfly.cloud-feature-pack.location>
+                <wildfly.datasources-feature-pack.location>org.jboss.eap:eap-datasources-galleon-pack:8.1.1.Final-redhat-00029</wildfly.datasources-feature-pack.location>
+                <!-- JBoss EAP Channel coordinates (no merged EAP + XP channel is publicly available: set the custom one when testing XP CRs) -->
                 <wildfly.ee-channel.groupId>org.jboss.eap.channels</wildfly.ee-channel.groupId>
                 <wildfly.ee-channel.artifactId>custom-artifact-ID</wildfly.ee-channel.artifactId>
                 <wildfly.ee-channel.version>CUSTOM_VERSION</wildfly.ee-channel.version>
                 <!-- Keycloak SAML -->
-                <keycloak.version>26.2.4.redhat-00013</keycloak.version>
-                <keycloak-saml-adapter-galleon-pack.version>26.4.4.redhat-00001</keycloak-saml-adapter-galleon-pack.version>
-                <!-- DataSources Feature Pack -->
-                <wildfly.datasources-feature-pack.location>org.jboss.eap:eap-datasources-galleon-pack:8.1.1.Final-redhat-00007</wildfly.datasources-feature-pack.location>
+                <keycloak.version>26.6.9.redhat-00002</keycloak.version>
+                <keycloak-saml-adapter-galleon-pack.version>26.6.9.redhat-00002</keycloak-saml-adapter-galleon-pack.version>
             </properties>
             <!--
                 The JBoss EAP XP profile will build all the applications modules, as it supports MicroProfile too.
@@ -465,6 +490,18 @@
                 <module>distributed-timers-infinispan</module>
                 <module>timer-expiration-store</module>
             </modules>
+            <dependencyManagement>
+                <dependencies>
+                    <!-- Lock all the provided dependencies to match the WildFly/JBoss EAP version -->
+                    <dependency>
+                        <groupId>${bom.wildfly-microprofile.groupId}</groupId>
+                        <artifactId>${bom.wildfly-microprofile.artifactId}</artifactId>
+                        <version>${bom.wildfly-microprofile.version}</version>
+                        <type>pom</type>
+                        <scope>import</scope>
+                    </dependency>
+                </dependencies>
+            </dependencyManagement>
             <build>
                 <pluginManagement>
                     <plugins>
