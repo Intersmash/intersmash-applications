@@ -1,0 +1,6 @@
+# JMS destinations on the remote broker; defined here rather than via @JMSDestinationDefinition, which with the
+# remote-activemq layer may wrongly register a destination against a (non-existent) local server and bind it to null
+# enable-amq1-prefix=false: see https://issues.redhat.com/browse/WFLY-13793
+/subsystem=messaging-activemq/external-jms-queue=test-queue:add(entries=[java:/queue/testQueue], enable-amq1-prefix=false)
+/subsystem=messaging-activemq/external-jms-queue=in-queue:add(entries=[java:/queue/inQueue], enable-amq1-prefix=false)
+/subsystem=messaging-activemq/external-jms-queue=out-queue:add(entries=[java:/queue/outQueue], enable-amq1-prefix=false)
