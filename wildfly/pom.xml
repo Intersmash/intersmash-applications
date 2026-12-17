@@ -14,6 +14,7 @@
     <name>Intersmash Applications :: WildFly aggregator</name>
 
     <properties>
+        <version.maven-compiler-plugin>3.16.0</version.maven-compiler-plugin>
         <version.maven-war-plugin>3.4.0</version.maven-war-plugin>
         <version.maven-install-plugin>3.0.1</version.maven-install-plugin>
         <!-- WildFly/JBoss EAP Maven Plugin coordinates -->
@@ -176,6 +177,11 @@
                             </goals>
                         </execution>
                     </executions>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>${version.maven-compiler-plugin}</version>
                 </plugin>
             </plugins>
         </pluginManagement>
