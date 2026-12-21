@@ -98,5 +98,35 @@
                 <wildfly-maven-plugin.version>2.0.1.Final-redhat-00006</wildfly-maven-plugin.version>
             </properties>
         </profile>
+        <!-- Workaround for https://github.com/wildfly/wildfly-cekit-modules/issues/440 -->
+        <profile>
+            <id>workaround-wildfly-cekit-modules-issues-440</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>${wildfly-maven-plugin.groupId}</groupId>
+                        <artifactId>${wildfly-maven-plugin.artifactId}</artifactId>
+                        <!-- append specific configuration for enabling workaround for https://github.com/wildfly/wildfly-cekit-modules/issues/440 -->
+                        <configuration>                            
+                            <packaging-scripts>
+                                <!-- Commands and scripts are executed in the context of an embedded-server.
+                                You don't need to start and stop the embedded-server. -->
+                                <execution>
+                                    <!-- List of commands -->
+                                    <commands>
+                                        <command>/subsystem=logging/logger=org.wildfly.security:add(level=DEBUG)</command>
+                                        <command>/subsystem=logging/logger=org.keycloak:add(level=DEBUG)</command>
+                                    </commands>
+                                    <scripts>
+                                        <script>./scripts/keycloak-saml-workaround-wildfly-cekit-modules-issues-440.cli</script>
+                                        <script>./scripts/management.cli</script>
+                                    </scripts>
+                                </execution>
+                            </packaging-scripts>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
     </profiles>
 </project>

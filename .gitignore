@@ -20,3 +20,4 @@ wildfly/activemq-artemis-connector/target/
 wildfly/activemq-artemis-jms-bridge/target/
 wildfly/elytron-oidc-client-keycloak-bootable-jar/target/
 wildfly/kafka-sasl-application/target/
+.vscode/

@@ -60,6 +60,8 @@ priority order):
 | Timer store URL            | `timer.expiration.api.base.url`            | `TIMER_EXPIRATION_API_BASE_URL`               | `http://localhost:8080` |
 | Timer initial delay (ms)   | `recurring.timer.execution.initial.delay`  | `RECURRING_TIMER_EXECUTION_INITIAL_DELAY`     | `10000`              |
 | Timer interval (ms)        | `recurring.timer.expiration.interval`      | `RECURRING_TIMER_EXPIRATION_INTERVAL`         | `1000`               |
+| Timer store user name      | `timer.expiration.security.principal`      | `TIMER_EXPIRATION_SECURITY_PRINCIPAL`         | none (required)      |
+| Timer store user password  | `timer.expiration.security.credentials`    | `TIMER_EXPIRATION_SECURITY_CREDENTIALS`       | none (required)      |
 
 The remote Infinispan connection is configured via environment variables consumed by the
 `scripts/remote-infinispan.cli` provisioning script:
