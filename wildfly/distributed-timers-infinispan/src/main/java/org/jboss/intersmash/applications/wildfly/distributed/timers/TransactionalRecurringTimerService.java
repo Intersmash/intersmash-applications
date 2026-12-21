@@ -141,8 +141,8 @@ public class TransactionalRecurringTimerService {
 		Properties props = new Properties();
 		props.put(Context.INITIAL_CONTEXT_FACTORY, "org.wildfly.naming.client.WildFlyInitialContextFactory");
 		props.put(Context.PROVIDER_URL, "remote+" + Config.getTimerExpirationApisBaseUrl());
-		props.put(Context.SECURITY_PRINCIPAL, "user1");
-		props.put(Context.SECURITY_CREDENTIALS, "password123");
+		props.put(Context.SECURITY_PRINCIPAL, Config.getTimerExpirationSecurityPrincipal());
+		props.put(Context.SECURITY_CREDENTIALS, Config.getTimerExpirationSecurityCredentials());
 		return props;
 	}
 }

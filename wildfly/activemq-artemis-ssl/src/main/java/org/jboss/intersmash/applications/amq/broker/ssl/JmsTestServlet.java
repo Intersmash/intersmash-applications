@@ -66,13 +66,13 @@ import java.util.logging.Logger;
 @JMSDestinationDefinitions(value = {
 		@JMSDestinationDefinition(name = "java:/queue/"
 				+ JmsTestConstants.TEST_QUEUE, interfaceName = "jakarta.jms.Queue", destinationName = JmsTestConstants.TEST_DESTINATION, properties = {
-				"enable-amq1-prefix=false" }),
+						"enable-amq1-prefix=false" }),
 		@JMSDestinationDefinition(name = "java:/queue/"
 				+ JmsTestConstants.IN_QUEUE, interfaceName = "jakarta.jms.Queue", destinationName = JmsTestConstants.IN_DESTINATION, properties = {
-				"enable-amq1-prefix=false" }),
+						"enable-amq1-prefix=false" }),
 		@JMSDestinationDefinition(name = "java:/queue/"
 				+ JmsTestConstants.OUT_QUEUE, interfaceName = "jakarta.jms.Queue", destinationName = JmsTestConstants.OUT_DESTINATION, properties = {
-				"enable-amq1-prefix=false" })
+						"enable-amq1-prefix=false" })
 })
 @WebServlet("/jms-test")
 public class JmsTestServlet extends HttpServlet {

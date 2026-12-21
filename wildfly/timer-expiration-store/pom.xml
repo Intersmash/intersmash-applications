@@ -68,8 +68,9 @@
                     <!--
                         A list of directory that contains content to copy to the server. Each directory must contain a
                         directory structure that complies with the server directory structure.
-                        For example extra-content/standalone/configuration/foo.properties to copy the foo.properties file to
-                        target/server/standalone/configuration/ directory
+                        For example extra-content/extensions/preconfigure.sh to copy the preconfigure.sh S2I hook to
+                        target/server/extensions/ directory: at container startup it creates the application user
+                        from the TIMER_EXPIRATION_SECURITY_* environment variables
                     -->
                     <extra-server-content-dirs>
                         <extra-content>extra-content</extra-content>
